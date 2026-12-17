@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react"
 import { ArrowRight, Check, LayoutGrid } from "lucide-react"
-import { ctaLabel, landingLinks } from "@/lib/landing-content"
+import { ctaLabel, landingLinks, partnershipRenewal, partnershipTrial } from "@/lib/landing-content"
 import { OrderTicket, ZapFlashCommission } from "./order-ticket"
 import { PhoneFrame } from "./phone-frame"
 import { SpeedLines } from "./speed-lines"
@@ -33,7 +33,7 @@ export function Hero() {
             className="rise mt-6 max-w-[32rem] text-pretty text-lg leading-relaxed text-muted-foreground"
             style={delay(1)}
           >
-            Cardápio digital, pedidos e WhatsApp num só painel. Você paga uma mensalidade fixa e nenhuma porcentagem
+            Cardápio digital, pedidos e WhatsApp num só painel. Você paga pelo plano, e nenhuma porcentagem
             das suas vendas fica com a ZapFlash.
           </p>
 
@@ -62,7 +62,7 @@ export function Hero() {
             style={delay(3)}
             aria-label="Condições do teste grátis"
           >
-            {["Sem cartão de crédito", "Depois R$ 29,90/mês", "Cancele quando quiser"].map((item) => (
+            {[`${partnershipTrial}, o que vier primeiro`, "Sem cartão de crédito", partnershipRenewal].map((item) => (
               <li key={item} className="flex items-center gap-1.5">
                 <Check className="size-4 shrink-0 text-primary" aria-hidden="true" />
                 {item}

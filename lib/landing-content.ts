@@ -1,6 +1,8 @@
 export const siteUrl = "https://www.wzapflow.com.br"
 
-export const ctaLabel = "Começar 7 dias grátis"
+export const ctaLabel = "Começar grátis"
+export const partnershipTrial = "Até 50 pedidos confirmados ou 30 dias grátis"
+export const partnershipRenewal = "Depois, R$ 29,90 por ciclo"
 
 export const landingLinks = {
   login: "https://cardapio.wzapflow.com.br/login",
@@ -137,7 +139,7 @@ export const features = [
 
 export const guarantees = [
   { title: "0% de comissão", description: "Você paga só a mensalidade. A venda continua sendo do seu negócio." },
-  { title: "7 dias grátis", description: "Teste o plano Parceria na prática antes da primeira cobrança." },
+  { title: "Teste grátis", description: `${partnershipTrial}, o que vier primeiro.` },
   { title: "Garantia de 7 dias", description: "Vale para todos os planos, inclusive Start, Pro e Elite." },
   { title: "Cancele quando quiser", description: "Sem fidelidade e sem multa para sair." },
 ] as const
@@ -205,9 +207,9 @@ export const proofPoints = [
     description: "a venda continua sendo do seu negócio.",
   },
   {
-    value: "7 dias",
+    value: "Até 30 dias",
     label: "para testar",
-    description: "o plano Parceria antes da mensalidade.",
+    description: "ou 50 pedidos confirmados no plano Parceria, o que vier primeiro.",
   },
 ] as const
 
@@ -230,16 +232,16 @@ export const plans: readonly LandingPlan[] = [
     name: "Parceria",
     stage: "Começar",
     price: "Grátis",
-    cadence: "por 7 dias",
-    billingNote: "Depois, R$ 29,90/mês",
-    description: "O essencial para colocar o cardápio no ar e organizar os primeiros pedidos.",
+    cadence: "para testar",
+    billingNote: partnershipRenewal,
+    description: `${partnershipTrial}, o que vier primeiro. ${partnershipRenewal}.`,
     features: [
       "Cardápio digital (link + QR Code)",
       "Kanban básico",
       "Pix + cartões",
       "Taxa fixa por bairro",
       "Suporte por e-mail",
-      "7 dias grátis para testar",
+      "Aviso no painel aos 40 pedidos",
     ],
     assurances: ["Garantia de 7 dias", "Cancele quando quiser"],
     cta: "Testar Parceria",
@@ -251,7 +253,7 @@ export const plans: readonly LandingPlan[] = [
     stage: "Operar",
     price: "R$ 79,90",
     cadence: "/mês",
-    description: "Uma base direta para receber pedidos e manter a rotina organizada.",
+    description: "Até 200 pedidos confirmados por ciclo de 30 dias, com cardápio digital, resposta automática no WhatsApp e cupons.",
     features: [
       "Cardápio digital",
       "Kanban básico",
@@ -269,7 +271,7 @@ export const plans: readonly LandingPlan[] = [
     stage: "Automatizar",
     price: "R$ 149,90",
     cadence: "/mês",
-    description: "Automação e comunicação para uma operação que já pede mais ritmo.",
+    description: "Sem limite de pedidos, com automações para agilizar o atendimento e o delivery.",
     features: [
       "Tudo do Start",
       "Notificações no WhatsApp",
@@ -307,9 +309,8 @@ export const plans: readonly LandingPlan[] = [
 
 export const faqs = [
   {
-    question: "Como funcionam os 7 dias do plano Parceria?",
-    answer:
-      "Você começa gratuitamente no plano Parceria por 7 dias. Depois desse período, a assinatura passa a R$ 29,90 por mês.",
+    question: "Como funciona o teste grátis do Parceria?",
+    answer: `${partnershipTrial}, o que vier primeiro, sem cadastrar cartão de crédito.`,
   },
   {
     question: "O ZapFlash cobra comissão sobre os pedidos?",
@@ -319,12 +320,12 @@ export const faqs = [
   {
     question: "Posso cancelar quando quiser?",
     answer:
-      "Sim. Os planos informam cancelamento a qualquer momento. O plano Parceria tem 7 dias grátis.",
+      "Sim. Você pode cancelar quando quiser.",
   },
   {
     question: "Qual é a diferença entre Start, Pro e Elite?",
     answer:
-      "O Start cobre a operação básica. O Pro adiciona WhatsApp, cálculo por Google Maps, agente de IA, cupons e suporte prioritário. O Elite acrescenta customização total, app de entregadores, pontos, relatórios avançados, onboarding VIP e gerente de conta.",
+      "O Start inclui até 200 pedidos confirmados por ciclo de 30 dias. O Pro não tem limite de pedidos e adiciona automações no WhatsApp e cálculo por Google Maps. Consulte o quadro de planos para ver os recursos do Elite.",
   },
   {
     question: "Quais meios de pagamento aparecem nos planos?",

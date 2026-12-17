@@ -9,7 +9,7 @@ const items = [
   {
     question: "O que acontece quando o teste ou a cota do Parceria acaba?",
     answer:
-      "Aos 40 pedidos, o painel avisa que a cota está acabando. Ao completar 50 pedidos confirmados ou 30 dias, novos pedidos ficam pausados. Por R$ 29,90, você renova por mais até 50 pedidos confirmados ou 30 dias, o que vier primeiro. O histórico continua no painel.",
+      "Aos 40 pedidos confirmados, o painel avisa. Você pode pagar R$ 29,90 para adiantar a renovação sem perder o saldo: o próximo ciclo começa ao atingir 50 pedidos confirmados ou 30 dias. Sem renovação, só os novos pedidos ficam pausados; o histórico permanece no painel.",
   },
   {
     question: "E se minha loja precisar de mais pedidos?",

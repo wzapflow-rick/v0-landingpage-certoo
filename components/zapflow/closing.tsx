@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react"
-import { ctaLabel, landingLinks } from "@/lib/landing-content"
+import { ctaLabel, landingLinks, partnershipRenewal, partnershipTrial } from "@/lib/landing-content"
 import { Brand } from "./brand"
 
 export function FinalCta() {
@@ -28,7 +28,7 @@ export function FinalCta() {
           <ArrowRight className="size-5" aria-hidden="true" />
         </a>
         <p className="mt-5 max-w-md text-pretty text-sm leading-relaxed text-muted-foreground">
-          Sem cartão de crédito. Depois R$ 29,90/mês no plano Parceria. Zero comissão por pedido.
+          {partnershipTrial}, o que vier primeiro. Sem cartão de crédito. {partnershipRenewal} no Parceria.
         </p>
       </div>
     </section>

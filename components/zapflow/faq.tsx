@@ -1,19 +1,23 @@
 import { ArrowRight, Plus } from "lucide-react"
-import { landingLinks } from "@/lib/landing-content"
+import { landingLinks, partnershipTrial } from "@/lib/landing-content"
 
 const items = [
   {
     question: "Preciso cadastrar cartão de crédito para testar?",
-    answer: "Não. Você cria a conta no plano Parceria e usa por 7 dias sem informar cartão.",
+    answer: `Não. ${partnershipTrial}, o que vier primeiro, sem informar cartão.`,
   },
   {
-    question: "O que acontece depois dos 7 dias?",
+    question: "O que acontece quando o teste ou a cota do Parceria acaba?",
     answer:
-      "Você decide se continua no plano Parceria por R$ 29,90/mês. Não há fidelidade nem multa para sair, e você pode cancelar quando quiser.",
+      "Aos 40 pedidos, o painel avisa que a cota está acabando. Ao completar 50 pedidos confirmados ou 30 dias, novos pedidos ficam pausados. Por R$ 29,90, você renova por mais até 50 pedidos confirmados ou 30 dias, o que vier primeiro. O histórico continua no painel.",
+  },
+  {
+    question: "E se minha loja precisar de mais pedidos?",
+    answer: "O Start inclui até 200 pedidos confirmados a cada ciclo de 30 dias por R$ 79,90. No Pro, não há limite de pedidos.",
   },
   {
     question: "A ZapFlash cobra comissão sobre minhas vendas?",
-    answer: "Não. Você paga só a mensalidade do plano. Nenhuma porcentagem sobre os pedidos.",
+    answer: "Não. Você paga pelo plano. Nenhuma porcentagem sobre os pedidos.",
   },
   {
     question: "Preciso instalar algum aplicativo?",

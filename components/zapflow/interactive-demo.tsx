@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { useRef, useState, type MouseEvent } from "react"
+import { useEffect, useRef, useState, type MouseEvent } from "react"
 import { ArrowRight, Check, CheckCircle2, ChevronLeft, Clock3, CreditCard, LayoutGrid, Minus, Plus, RotateCcw, ShoppingBag, Smartphone, Truck } from "lucide-react"
 import { trackEvent, type AnalyticsEvent } from "@/lib/analytics"
 import { landingLinks } from "@/lib/landing-content"
@@ -37,6 +37,13 @@ export function InteractiveDemo() {
   const [status, setStatus] = useState<OrderStatus>("novo")
   const cartTarget = useRef<HTMLButtonElement>(null)
   const cartSummary = useRef<HTMLElement>(null)
+  const summaryIcon = useRef<HTMLSpanElement>(null)
+  const [animateProducts, setAnimateProducts] = useState(true)
+  const [lastAdded, setLastAdded] = useState<string | null>(null)
+
+  useEffect(() => {
+    setAnimateProducts(!window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+  }, [])
   const items = products.filter((p) => (cart[p.id] ?? 0) > 0)
   const count = items.reduce((sum, p) => sum + (cart[p.id] ?? 0), 0)
   const subtotal = items.reduce((sum, p) => sum + p.price * (cart[p.id] ?? 0), 0)
@@ -52,10 +59,18 @@ export function InteractiveDemo() {
   function addProduct(id: ProductId, e: MouseEvent<HTMLButtonElement>) {
     if ((cart[id] ?? 0) >= 9) return
     changeQuantity(id, 1)
-    const target = cartTarget.current
+    setLastAdded(products.find(p => p.id === id)?.name ?? null)
+    const visible = (element: HTMLElement | null) => {
+      const bounds = element?.getBoundingClientRect()
+      return !!bounds && bounds.top >= 0 && bounds.bottom <= window.innerHeight
+    }
+    // In the desktop layout, fly to the actual large cart. The compact cart
+    // stays the destination on narrow screens and when the large one is scrolled away.
+    const target = window.matchMedia("(min-width: 768px)").matches && visible(summaryIcon.current)
+      ? summaryIcon.current : cartTarget.current
     const photo = e.currentTarget.querySelector("img")
-    // Keep the animation ornamental and opt out for reduced-motion visitors.
-    if (!target || !photo || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    // Respect device preferences by default, with an explicit in-demo override.
+    if (!target || !photo || !animateProducts) return
     const from = photo.getBoundingClientRect()
     const to = target.getBoundingClientRect()
     if (!from.width || !to.width) return
@@ -64,21 +79,27 @@ export function InteractiveDemo() {
     flying.alt = ""
     flying.setAttribute("aria-hidden", "true")
     flying.dataset.cartFlight = "true"
+    const size = Math.max(78, from.width)
+    const centerX = from.left + from.width / 2
+    const centerY = from.top + from.height / 2
     Object.assign(flying.style, {
-      position: "fixed", top: `${from.top}px`, left: `${from.left}px`,
-      width: `${from.width}px`, height: `${from.height}px`, objectFit: "cover",
-      zIndex: "9999", borderRadius: "14px", pointerEvents: "none",
-      boxShadow: "0 8px 24px rgba(183, 240, 0, .35)", willChange: "transform, opacity",
+      position: "fixed", top: `${centerY - size / 2}px`, left: `${centerX - size / 2}px`,
+      width: `${size}px`, height: `${size}px`, objectFit: "cover",
+      zIndex: "2147483646", borderRadius: "16px", pointerEvents: "none",
+      border: "2px solid #b7f000", background: "#151a1d",
+      boxShadow: "0 8px 40px rgba(183, 240, 0, .7)", willChange: "transform, opacity",
     })
     document.body.appendChild(flying)
-    const dx = to.left + to.width / 2 - (from.left + from.width / 2)
-    const dy = to.top + to.height / 2 - (from.top + from.height / 2)
+    const dx = to.left + to.width / 2 - centerX
+    const dy = to.top + to.height / 2 - centerY
     try {
       const animation = flying.animate([
         { transform: "translate(0,0) scale(1)", opacity: 1, offset: 0 },
-        { transform: `translate(${dx * 0.5}px,${dy * 0.5 - 30}px) scale(.78) rotate(-9deg)`, opacity: 1, offset: .55 },
-        { transform: `translate(${dx}px,${dy}px) scale(.22) rotate(6deg)`, opacity: .15, offset: 1 },
-      ], { duration: 580, easing: "cubic-bezier(.2,.65,.3,1)", fill: "forwards" })
+        { transform: `translate(${dx * .18}px,${dy * .18 - 20}px) scale(1.12)`, opacity: 1, offset: .18 },
+        { transform: `translate(${dx * .65}px,${dy * .65 - 44}px) scale(.92) rotate(-8deg)`, opacity: 1, offset: .65 },
+        { transform: `translate(${dx}px,${dy}px) scale(.28) rotate(3deg)`, opacity: .7, offset: .94 },
+        { transform: `translate(${dx}px,${dy}px) scale(.12)`, opacity: 0, offset: 1 },
+      ], { duration: 940, easing: "cubic-bezier(.3,.15,.45,.95)", fill: "forwards" })
       void animation.finished.then(() => {
         if (target.isConnected) target.animate(
           [{ transform: "scale(1)" }, { transform: "scale(1.13)" }, { transform: "scale(1)" }],
@@ -92,6 +113,7 @@ export function InteractiveDemo() {
 
   function start() {
     setCart({})
+    setLastAdded(null)
     setFulfillment("delivery")
     setStatus("novo")
     setView("menu")
@@ -149,16 +171,26 @@ export function InteractiveDemo() {
           </ol>
 
           {view === "intro" && (
-            <div className="animate-in fade-in slide-in-from-bottom-2 duration-300 motion-reduce:animate-none grid gap-6 px-5 py-9 sm:grid-cols-2 sm:px-9 sm:py-12">
-              <div className="flex flex-col justify-center">
-                <h3 className="text-2xl font-extrabold tracking-tight sm:text-3xl">Agora é com você.</h3>
-                <p className="mt-3 leading-relaxed text-muted-foreground">Você será o cliente da Zap Lanches, nossa loja de exemplo. Monte o pedido e depois mude para a visão do lojista.</p>
-                <button type="button" onClick={start} className={`${primary} mt-6 max-w-md`}>Testar o ZapFlash agora <ArrowRight className="size-5" /></button>
-                <p className="mt-3 text-xs text-muted-foreground">Nenhum pedido real será criado.</p>
+            <div className="animate-in fade-in slide-in-from-bottom-2 duration-300 motion-reduce:animate-none grid items-center gap-6 px-5 py-7 sm:grid-cols-[1fr_1fr] sm:px-9 sm:py-10">
+              <div className="relative mx-auto flex min-h-[235px] w-full max-w-sm items-end justify-center overflow-hidden rounded-2xl border border-border bg-background sm:min-h-[340px]">
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_80%,rgba(167,123,255,.24),transparent_70%)]" />
+                <div className="relative z-10 mx-auto mb-[-1px] w-[76%] max-w-[280px] sm:w-[85%]">
+                  <Image src="/brand/figures/chef-parceria-teste.webp" alt="Chef Parceria segura um celular e convida você a experimentar" width={720} height={720} sizes="(max-width: 640px) 220px, 280px" className="h-auto w-full object-contain" />
+                </div>
+                <div className="absolute right-3 top-3 z-20 max-w-[53%] rounded-2xl rounded-bl-sm border border-primary/30 bg-card px-3 py-2.5 text-foreground shadow-lg sm:right-4 sm:top-4 sm:px-4 sm:py-3">
+                  <h3 className="text-base font-black leading-tight text-primary sm:text-xl">Agora é com você!</h3>
+                  <span aria-hidden="true" className="absolute -bottom-2 left-2 size-3 rotate-45 border-b border-r border-primary/30 bg-card" />
+                </div>
               </div>
-              <div className="relative grid grid-cols-2 gap-3 rounded-2xl border border-border bg-background p-4 sm:p-5">
-                <div className="rounded-xl border border-border bg-card p-3"><Smartphone className="size-6 text-primary" /><p className="mt-3 text-sm font-bold">Cliente</p><div className="mt-3 h-16 rounded-lg bg-background p-2"><div className="h-2 w-2/3 rounded bg-primary/50" /><div className="mt-2 h-2 w-1/2 rounded bg-border" /><div className="mt-3 h-3 rounded-full bg-primary/25" /></div><p className="mt-2 text-xs text-muted-foreground">Cardápio e carrinho</p></div>
-                <div className="rounded-xl border border-primary/30 bg-card p-3"><LayoutGrid className="size-6 text-primary" /><p className="mt-3 text-sm font-bold">Loja</p><div className="mt-3 space-y-2 rounded-lg bg-background p-2"><div className="rounded border border-primary/30 px-1.5 py-1.5 text-[10px] font-bold text-primary">Novo pedido</div><div className="h-2 w-3/4 rounded bg-border" /><div className="h-2 w-1/2 rounded bg-border" /></div><p className="mt-2 text-xs text-muted-foreground">Painel de expedição</p></div>
+              <div className="flex flex-col justify-center">
+                <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">Você será o cliente da <strong className="text-foreground">Zap Lanches</strong>, nossa loja de exemplo. Monte o pedido e depois mude para a visão do lojista.</p>
+                <div className="mt-5 flex items-center justify-between gap-2 rounded-2xl border border-border bg-background p-3">
+                  <div className="flex items-center gap-2 text-sm font-bold"><Smartphone className="size-5 shrink-0 text-primary" /> Cliente</div>
+                  <ArrowRight className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                  <div className="flex items-center gap-2 text-sm font-bold"><LayoutGrid className="size-5 shrink-0 text-primary" /> Loja</div>
+                </div>
+                <button type="button" onClick={start} className={`${primary} mt-6`}>Testar o ZapFlash agora <ArrowRight className="size-5" /></button>
+                <p className="mt-3 text-center text-xs text-muted-foreground">Nenhum pedido real será criado.</p>
               </div>
             </div>
           )}
@@ -173,13 +205,13 @@ export function InteractiveDemo() {
                       <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-black p-2 ring-1 ring-primary/30"><Image src="/brand/logo-mark.png" alt="" width={652} height={404} className="w-full object-contain" /></span>
                       <div><h3 className="font-extrabold tracking-tight">Zap Lanches</h3><p className="mt-0.5 flex items-center gap-1 text-[11px] text-primary"><span className="size-1.5 rounded-full bg-primary" /> Aberta · loja de exemplo</p></div>
                     </div>
-                    <button ref={cartTarget} type="button" aria-label={`Ver carrinho, ${count} itens`} onClick={() => cartSummary.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "center" })} className="relative flex min-w-12 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-primary/40 bg-primary/10 px-3 py-2 text-xs font-bold text-primary">
+                    <button ref={cartTarget} type="button" aria-label={`Ver carrinho, ${count} ${count === 1 ? "item" : "itens"}`} onClick={() => cartSummary.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "center" })} className="relative flex min-w-12 shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-primary/40 bg-primary/10 px-3 py-2 text-xs font-bold text-primary">
                       <ShoppingBag className="size-5" /><span aria-live="polite">{count} {count === 1 ? "item" : "itens"}</span>
                     </button>
                   </div>
                   <div className="relative mt-3 flex items-center gap-1.5 border-t border-border pt-3 text-xs text-muted-foreground"><Truck className="size-3.5 text-primary" /> Entrega ou retirada · pedido de teste</div>
                 </div>
-                <p className="mt-5 text-sm font-bold">Escolha o que deseja pedir</p><p className="mt-1 text-xs text-muted-foreground">Toque no produto para adicionar ao carrinho.</p>
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-2"><p className="text-sm font-bold">Escolha o que deseja pedir</p><button type="button" aria-pressed={animateProducts} onClick={() => setAnimateProducts(value => !value)} className="rounded-full border border-border px-2.5 py-1.5 text-xs font-bold text-muted-foreground hover:text-primary">Animação: {animateProducts ? "ligada" : "desligada"}</button></div><p className="mt-1 text-xs text-muted-foreground">Toque no produto para adicionar ao carrinho.</p>
                 <div className="mt-3 space-y-2">
                   {products.map(p => (
                     <div key={p.id} className="relative flex items-center gap-1 rounded-2xl border border-border bg-card p-2 transition-colors hover:border-primary/40">
@@ -193,8 +225,9 @@ export function InteractiveDemo() {
                   ))}
                 </div>
               </div>
-              <aside ref={cartSummary} className="flex flex-col justify-between rounded-2xl border border-primary/20 bg-background p-4 sm:p-5">
-                <div><div className="flex items-center gap-2 font-bold"><ShoppingBag className="size-5 text-primary" /> Seu carrinho</div>
+              <aside ref={cartSummary} className="flex flex-col justify-between rounded-2xl border border-primary/20 bg-background p-4 sm:p-5 md:sticky md:top-24 md:self-start">
+                <div><div className="flex items-center gap-2 font-bold"><span ref={summaryIcon} className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary"><ShoppingBag className="size-5" /></span> Seu carrinho</div>
+                  {lastAdded && count > 0 && <p aria-live="polite" className="mt-3 flex items-center gap-1.5 text-xs font-bold text-primary"><CheckCircle2 className="size-4 shrink-0" /> {lastAdded} adicionado</p>}
                   {count === 0 ? <p className="mt-4 text-sm text-muted-foreground">Adicione um item para continuar.</p> : <ul className="mt-4 space-y-3 text-sm">{items.map(p => <li key={p.id} className="flex justify-between gap-2"><span>{cart[p.id]}× {p.name}</span><span className="shrink-0 font-bold">{money(p.price * (cart[p.id] ?? 0))}</span></li>)}</ul>}
                 </div>
                 <div className="mt-6"><div className="flex justify-between border-t border-border pt-4 font-bold"><span>Subtotal</span><span aria-live="polite">{money(subtotal)}</span></div><button type="button" disabled={!count} onClick={() => setView("checkout")} className={`${primary} mt-4`}>Revisar pedido ({count}) <ArrowRight className="size-4" /></button></div>

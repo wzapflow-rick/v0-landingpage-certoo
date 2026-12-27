@@ -146,7 +146,7 @@ export function RestaurantLanding() {
               <div className="hero-assurances">
                 {[
                   "Zero comissão por pedido",
-                  "7 dias grátis no Parceria",
+                  "30 dias grátis no Parceria",
                   "Suporte por plano",
                 ].map((t) => (
                   <span key={t}>

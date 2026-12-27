@@ -7,6 +7,10 @@ export type AnalyticsEvent =
   | "plan_view"
   | "calculator_used"
   | "login_click"
+  | "demo_open"
+  | "demo_start"
+  | "demo_order_created"
+  | "demo_completed"
 
 type EventParams = Record<string, string | number | undefined>
 

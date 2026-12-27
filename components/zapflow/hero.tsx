@@ -50,10 +50,12 @@ export function Hero() {
               <ArrowRight className="size-5" aria-hidden="true" />
             </a>
             <a
-              href="#como-funciona"
+              href="#demo"
+              data-track="demo_open"
+              data-position="hero"
               className="btn-quiet inline-flex h-14 items-center justify-center rounded-full px-7 text-[15px] font-semibold"
             >
-              Ver como funciona
+              Testar em 1 minuto
             </a>
           </div>
 

@@ -41,7 +41,6 @@ export function InteractiveDemo() {
   const cartTarget = useRef<HTMLButtonElement>(null)
   const cartSummary = useRef<HTMLElement>(null)
   const summaryIcon = useRef<HTMLSpanElement>(null)
-  const [animateProducts, setAnimateProducts] = useState(true)
   const [lastAdded, setLastAdded] = useState<string | null>(null)
 
   const [category, setCategory] = useState<Category>("Todos")
@@ -71,8 +70,7 @@ export function InteractiveDemo() {
     const target = window.matchMedia("(min-width: 768px)").matches && visible(summaryIcon.current)
       ? summaryIcon.current : cartTarget.current
     const photo = e.currentTarget.querySelector("img")
-    // The user can disable the short, intentional cart animation at any time.
-    if (!target || !photo || !animateProducts) return
+    if (!target || !photo) return
     const from = photo.getBoundingClientRect()
     const to = target.getBoundingClientRect()
     if (!from.width || !to.width) return
@@ -219,7 +217,7 @@ export function InteractiveDemo() {
                   </div>
                 </div>
                 <div className="p-3 sm:p-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2"><p className="text-base font-extrabold">Nosso cardápio</p><button type="button" aria-pressed={animateProducts} onClick={() => setAnimateProducts(value => !value)} className="rounded-full border border-border px-2.5 py-1.5 text-xs font-bold text-muted-foreground hover:text-primary">Animação: {animateProducts ? "ligada" : "desligada"}</button></div>
+                  <p className="text-base font-extrabold">Nosso cardápio</p>
                   <nav aria-label="Categorias do cardápio" className="mt-3 flex flex-wrap gap-2">
                     {categories.map(c => <button key={c} type="button" aria-pressed={category === c} onClick={() => setCategory(c)} className={`min-h-9 rounded-full border px-3 py-1.5 text-xs font-extrabold transition-colors ${category === c ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"}`}>{c}</button>)}
                   </nav>

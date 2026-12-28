@@ -1,3 +1,4 @@
+import { MetaMarketingPreferences } from "@/components/zapflow/meta-marketing-preferences"
 import { FinalCta, SiteFooter } from "@/components/zapflow/closing"
 import { Faq } from "@/components/zapflow/faq"
 import { InteractiveDemo } from "@/components/zapflow/interactive-demo"
@@ -9,6 +10,7 @@ import { SiteHeader } from "@/components/zapflow/site-header"
 export default function Home() {
   return (
     <div className="pb-24 font-sans md:pb-0">
+      <MetaMarketingPreferences active={true} route="/" />
       <a
         href="#conteudo"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"

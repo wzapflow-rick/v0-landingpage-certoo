@@ -1,4 +1,5 @@
 import { track as vercelTrack } from "@vercel/analytics"
+import { trackMetaCustom } from "@/lib/meta-ads"
 
 export type AnalyticsEvent =
   | "cta_click"
@@ -39,6 +40,10 @@ export function trackEvent(event: AnalyticsEvent, params: EventParams = {}) {
     string | number
   >
   window.gtag?.("event", event, clean)
+  // These are engagement events, never counted as completed registrations.
+  if (event === "demo_start") trackMetaCustom("DemoStarted")
+  if (event === "demo_completed") trackMetaCustom("DemoCompleted")
+  if (event === "signup_redirect") trackMetaCustom("SignupRedirect")
   try {
     vercelTrack(event, clean)
   } catch {

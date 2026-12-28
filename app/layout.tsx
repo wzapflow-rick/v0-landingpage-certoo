@@ -33,7 +33,7 @@ const montserrat = localFont({
 
 const title = "ZapFlash — Venda pelo delivery sem pagar comissão por pedido"
 const description =
-  "Cardápio digital, pedidos e WhatsApp num só painel, com mensalidade fixa e zero comissão por pedido. Teste 7 dias grátis, sem cartão de crédito."
+  "Cardápio digital, pedidos e WhatsApp num só painel, com mensalidade fixa e zero comissão por pedido. Teste 30 dias grátis, sem cartão de crédito."
 
 export const metadata: Metadata = {
   metadataBase,

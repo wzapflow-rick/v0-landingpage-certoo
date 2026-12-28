@@ -32,7 +32,7 @@ export function HeroSection() {
           <div className="flex flex-wrap items-center gap-5">
             <Button asChild size="lg" className="h-14 rounded-full px-7">
               <a href={landingLinks.partnership}>
-                Testar 7 dias <ArrowUpRightIcon data-icon="inline-end" />
+                Testar 30 dias <ArrowUpRightIcon data-icon="inline-end" />
               </a>
             </Button>
             <a

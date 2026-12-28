@@ -60,7 +60,7 @@ export default function StyleTile() {
           </p>
           <div className="flex flex-wrap gap-3">
             <Button asChild>
-              <a href={landingLinks.partnership}>Testar 7 dias</a>
+              <a href={landingLinks.partnership}>Testar 30 dias</a>
             </Button>
             <Button asChild variant="outline">
               <a href="/#produto">Conhecer o produto</a>

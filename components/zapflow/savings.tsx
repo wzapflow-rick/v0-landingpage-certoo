@@ -23,7 +23,7 @@ export function Savings() {
           </h2>
           <p className="mt-5 max-w-lg text-pretty leading-relaxed text-muted-foreground">
             Comissão por pedido cresce junto com as suas vendas. Na ZapFlash a comissão é 0%: você paga só a mensalidade
-            do plano, a partir de R$ 29,90 depois dos 7 dias grátis.
+            do plano, a partir de R$ 29,90 depois dos 30 dias grátis.
           </p>
 
           <div className="mt-10 flex max-w-lg flex-col gap-4" aria-label="Exemplo em um pedido de R$ 100">

@@ -1,6 +1,6 @@
 export const siteUrl = "https://www.wzapflow.com.br"
 
-export const ctaLabel = "Começar 7 dias grátis"
+export const ctaLabel = "Começar 30 dias grátis"
 
 export const landingLinks = {
   login: "https://cardapio.wzapflow.com.br/login",
@@ -137,7 +137,7 @@ export const features = [
 
 export const guarantees = [
   { title: "0% de comissão", description: "Você paga só a mensalidade. A venda continua sendo do seu negócio." },
-  { title: "7 dias grátis", description: "Teste o plano Parceria na prática antes da primeira cobrança." },
+  { title: "30 dias grátis", description: "Teste o plano Parceria na prática antes da primeira cobrança." },
   { title: "Garantia de 7 dias", description: "Vale para todos os planos, inclusive Start, Pro e Elite." },
   { title: "Cancele quando quiser", description: "Sem fidelidade e sem multa para sair." },
 ] as const
@@ -205,7 +205,7 @@ export const proofPoints = [
     description: "a venda continua sendo do seu negócio.",
   },
   {
-    value: "7 dias",
+    value: "30 dias",
     label: "para testar",
     description: "o plano Parceria antes da mensalidade.",
   },
@@ -230,7 +230,7 @@ export const plans: readonly LandingPlan[] = [
     name: "Parceria",
     stage: "Começar",
     price: "Grátis",
-    cadence: "por 7 dias",
+    cadence: "por 30 dias",
     billingNote: "Depois, R$ 29,90/mês",
     description: "O essencial para colocar o cardápio no ar e organizar os primeiros pedidos.",
     features: [
@@ -239,7 +239,7 @@ export const plans: readonly LandingPlan[] = [
       "Pix + cartões",
       "Taxa fixa por bairro",
       "Suporte por e-mail",
-      "7 dias grátis para testar",
+      "30 dias grátis para testar",
     ],
     assurances: ["Garantia de 7 dias", "Cancele quando quiser"],
     cta: "Testar Parceria",
@@ -257,7 +257,7 @@ export const plans: readonly LandingPlan[] = [
       "Kanban básico",
       "Pix + cartões",
       "Taxa fixa por bairro",
-      "Suporte por e-mail",
+      "Suporte por WhatsApp",
     ],
     assurances: ["Cancele quando quiser"],
     cta: "Escolher Start",
@@ -307,9 +307,9 @@ export const plans: readonly LandingPlan[] = [
 
 export const faqs = [
   {
-    question: "Como funcionam os 7 dias do plano Parceria?",
+    question: "Como funcionam os 30 dias do plano Parceria?",
     answer:
-      "Você começa gratuitamente no plano Parceria por 7 dias. Depois desse período, a assinatura passa a R$ 29,90 por mês.",
+      "Você começa gratuitamente no plano Parceria por 30 dias. Depois desse período, a assinatura passa a R$ 29,90 por mês.",
   },
   {
     question: "O ZapFlash cobra comissão sobre os pedidos?",
@@ -319,7 +319,7 @@ export const faqs = [
   {
     question: "Posso cancelar quando quiser?",
     answer:
-      "Sim. Os planos informam cancelamento a qualquer momento. O plano Parceria tem 7 dias grátis.",
+      "Sim. Os planos informam cancelamento a qualquer momento. O plano Parceria tem 30 dias grátis.",
   },
   {
     question: "Qual é a diferença entre Start, Pro e Elite?",
@@ -334,6 +334,6 @@ export const faqs = [
   {
     question: "Como funciona o suporte?",
     answer:
-      "Parceria e Start incluem suporte por e-mail. O Pro oferece suporte prioritário; o Elite inclui onboarding VIP e gerente de conta.",
+      "Parceria inclui suporte por e-mail. Start inclui suporte por WhatsApp. O Pro oferece suporte prioritário; o Elite inclui onboarding VIP e gerente de conta.",
   },
 ] as const

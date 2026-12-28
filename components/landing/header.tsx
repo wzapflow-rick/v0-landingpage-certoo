@@ -43,7 +43,7 @@ export function Header() {
               </a>
             </Button>
             <Button asChild size="sm" className="rounded-full">
-              <a href={landingLinks.partnership}>Testar 7 dias</a>
+              <a href={landingLinks.partnership}>Testar 30 dias</a>
             </Button>
           </div>
 

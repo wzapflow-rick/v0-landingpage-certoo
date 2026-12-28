@@ -1,9 +1,9 @@
 import { FinalCta, SiteFooter } from "@/components/zapflow/closing"
 import { Faq } from "@/components/zapflow/faq"
+import { InteractiveDemo } from "@/components/zapflow/interactive-demo"
 import { Hero } from "@/components/zapflow/hero"
 import { MobileCtaBar } from "@/components/zapflow/mobile-cta-bar"
 import { Pricing } from "@/components/zapflow/pricing"
-import { ProductShowcase } from "@/components/zapflow/product-showcase"
 import { SiteHeader } from "@/components/zapflow/site-header"
 
 export default function Home() {
@@ -18,7 +18,9 @@ export default function Home() {
       <SiteHeader />
       <main id="conteudo">
         <Hero />
-        <ProductShowcase />
+        <div id="como-funciona" className="scroll-mt-20">
+          <InteractiveDemo />
+        </div>
         <Pricing />
         <Faq />
         <FinalCta />

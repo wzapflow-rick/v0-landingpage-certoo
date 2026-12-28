@@ -20,7 +20,7 @@ export function CTASection() {
             Seu próximo pedido pode começar aqui.
           </h2>
           <p className="max-w-md text-lg leading-relaxed text-background/70">
-            Teste o Parceria por 7 dias. Depois, R$ 29,90/mês. Cancele quando
+            Teste o Parceria por 30 dias. Depois, R$ 29,90/mês. Cancele quando
             quiser.
           </p>
           <MagneticButton href={landingLinks.partnership}>

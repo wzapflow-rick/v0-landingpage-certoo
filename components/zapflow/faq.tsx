@@ -4,12 +4,16 @@ import { landingLinks } from "@/lib/landing-content"
 const items = [
   {
     question: "Preciso cadastrar cartão de crédito para testar?",
-    answer: "Não. Você cria a conta no plano Parceria e usa por 7 dias sem informar cartão.",
+    answer: "Não. Você cria a conta no plano Parceria e usa por 30 dias sem informar cartão.",
   },
   {
-    question: "O que acontece depois dos 7 dias?",
+    question: "O que acontece depois dos 30 dias?",
     answer:
       "Você decide se continua no plano Parceria por R$ 29,90/mês. Não há fidelidade nem multa para sair, e você pode cancelar quando quiser.",
+  },
+  {
+    question: "Qual é a diferença entre Parceria e Start?",
+    answer: "O Parceria inclui suporte por e-mail. O Start inclui suporte por WhatsApp, para acompanhar a operação pelo canal mais direto.",
   },
   {
     question: "A ZapFlash cobra comissão sobre minhas vendas?",

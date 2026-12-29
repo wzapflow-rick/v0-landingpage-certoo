@@ -6,6 +6,7 @@ import { Hero } from "@/components/zapflow/hero"
 import { MobileCtaBar } from "@/components/zapflow/mobile-cta-bar"
 import { Pricing } from "@/components/zapflow/pricing"
 import { SiteHeader } from "@/components/zapflow/site-header"
+import { VideoShowcase } from "@/components/zapflow/video-showcase"
 
 export default function Home() {
   return (
@@ -23,6 +24,7 @@ export default function Home() {
         <div id="como-funciona" className="scroll-mt-20">
           <InteractiveDemo />
         </div>
+        <VideoShowcase />
         <Pricing />
         <Faq />
         <FinalCta />
